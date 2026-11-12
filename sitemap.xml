@@ -75,7 +75,7 @@
 
   <url>
     <loc>https://phatandphurious.com/news.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -221,6 +221,13 @@
   </url>
 
   <url>
+    <loc>https://phatandphurious.com/events/zapping-club-sandwich-swimming-paul-2026.html</loc>
+    <lastmod>2026-11-12</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
     <loc>https://phatandphurious.com/events/sonar-2026-videos.html</loc>
     <lastmod>2026-07-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -328,7 +335,7 @@
 
   <url>
     <loc>https://phatandphurious.com/en/news.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -469,6 +476,13 @@
   <url>
     <loc>https://phatandphurious.com/en/events/sonar-2026-galerie.html</loc>
     <lastmod>2026-07-03</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.70</priority>
+  </url>
+
+  <url>
+    <loc>https://phatandphurious.com/en/events/zapping-club-sandwich-swimming-paul-2026.html</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>never</changefreq>
     <priority>0.70</priority>
   </url>
