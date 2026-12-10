@@ -4,3 +4,8 @@ videos/
 # Fichiers système
 .DS_Store
 **/.DS_Store
+
+# Instructions Claude Code : le depot est la racine web publique,
+# ce fichier ne doit jamais etre servi en ligne.
+CLAUDE.md
+.claude/
