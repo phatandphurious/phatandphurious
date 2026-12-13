@@ -434,6 +434,14 @@
       background-image:var(--blob-ring); background-repeat:no-repeat; background-position:center;
     }
 
+    /* Mode onde (hero-blob.js) : la forme est recalculee a chaque image,
+       la video est decoupee en clip-path et le contour est un SVG */
+    #hero.blob-wave .hero-video-wrap { -webkit-mask-image:none; mask-image:none; will-change:clip-path; }
+    #hero.blob-wave .hero-blob-ring { background-image:none; }
+    .hero-blob-svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+    .hero-blob-svg path { fill:none; stroke:var(--red, #CF0000); stroke-linejoin:round; }
+    .hero-blob-echo { opacity:0; }
+
     .hero-content { position: relative; z-index: 2; }
 
     #hero .eyebrow::before {
@@ -2289,72 +2297,7 @@
       v.play().catch(function () {});
     })();
   </script>
-  <script>
-    // Effet tache : la video est revelee par une forme organique qui s'ouvre
-    // a l'arrivee sur la page, puis grossit au scroll jusqu'a remplir le hero.
-    // Reversible, puisque la taille est calculee directement depuis scrollY.
-    (function () {
-      var hero = document.getElementById('hero');
-      if (!hero) return;
-      var wrap = hero.querySelector('.hero-video-wrap');
-      var ring = hero.querySelector('.hero-blob-ring');
-      if (!wrap || !ring) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      // sans support du masque, on laisse le hero en video plein cadre
-      var ok = window.CSS && CSS.supports &&
-               (CSS.supports('mask-image', 'url("")') || CSS.supports('-webkit-mask-image', 'url("")'));
-      if (!ok) return;
-
-      // La taille de repos se cale sur la PLUS PETITE dimension, sinon en
-      // portrait la tache deborde de l'ecran des le depart et on ne voit plus
-      // la forme. La taille finale, elle, se cale sur la plus grande pour
-      // garantir le recouvrement complet dans les deux orientations.
-      var REST = 1.02;    // fraction de la plus petite dimension, au repos
-      var FULL = 2.60;    // fraction de la plus grande dimension, une fois ouverte
-      var intro = 0;      // 0 -> 1 pendant l'animation d'arrivee
-      var queued = false;
-
-      function draw() {
-        queued = false;
-        // La progression se mesure sur la piste d'epinglage (la hauteur du
-        // hero moins un ecran), pas sur la hauteur totale : c'est exactement
-        // la portion pendant laquelle le hero reste colle. On termine a 80 %
-        // pour laisser un moment de video plein cadre avant le decrochage.
-        var track = Math.max(1, hero.offsetHeight - window.innerHeight);
-        var p = Math.min(1, Math.max(0, window.scrollY / (track * 0.8)));
-        var e = p * p * (3 - 2 * p);                      // lissage smoothstep
-        var rest = Math.min(window.innerWidth, window.innerHeight) * REST;
-        var full = Math.max(window.innerWidth, window.innerHeight) * FULL;
-        var px = (rest * intro + (full - rest) * e).toFixed(1) + 'px';
-        var size = px + ' ' + px;
-        wrap.style.webkitMaskSize = size;
-        wrap.style.maskSize = size;
-        ring.style.backgroundSize = size;
-        ring.style.opacity = Math.max(0, Math.min(1, intro - e * 1.2)).toFixed(3);
-      }
-
-      function onScroll() {
-        if (!queued) { queued = true; requestAnimationFrame(draw); }
-      }
-
-      hero.classList.add('blob-on');
-      draw();
-
-      // ouverture a l'arrivee : la tache s'ecarte de 0 a sa taille de repos
-      var t0 = null, DUR = 1400;
-      function open(ts) {
-        if (t0 === null) t0 = ts;
-        var k = Math.min(1, (ts - t0) / DUR);
-        intro = 1 - Math.pow(1 - k, 3);                   // ease-out cubique
-        draw();
-        if (k < 1) requestAnimationFrame(open);
-      }
-      requestAnimationFrame(open);
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-    })();
-  </script>
+  <script src="../hero-blob.js"></script>
   <script>
     /* Carousels (webzine + episodes) — arrows scroll by one page of cards */
     (function() {
