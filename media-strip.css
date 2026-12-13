@@ -1,0 +1,31 @@
+/* Bandeau photo + vidéo des heros About et Contact (cartes 4:5) */
+.media-strip-wrap { position:relative; z-index:1; margin-top:44px; }
+.ms-label { display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:0.66rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted, rgba(255,255,255,0.5)); }
+.ms-label::before { content:''; display:block; width:18px; height:1px; background:var(--red, #CF0000); flex-shrink:0; }
+.media-strip { position:relative; overflow:hidden; -webkit-mask-image:linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image:linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); }
+.ms-track { display:flex; width:max-content; list-style:none; margin:0; padding:0; }
+.media-strip.ms-anim .ms-track { animation:ms-scroll 60s linear infinite; will-change:transform; }
+.media-strip.ms-anim:hover .ms-track,
+.media-strip.ms-off .ms-track { animation-play-state:paused; }
+@keyframes ms-scroll { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
+
+.ms-card { position:relative; flex:0 0 auto; width:180px; aspect-ratio:4 / 5; margin-right:12px; overflow:hidden; background:var(--card, #141414); }
+.ms-card img,
+.ms-card video { display:block; width:100%; height:100%; object-fit:cover; transition:transform 0.7s cubic-bezier(.2,.7,.2,1); }
+.ms-card:hover img,
+.ms-card:hover video { transform:scale(1.05); }
+.ms-cap { position:absolute; left:0; right:0; bottom:0; padding:26px 10px 9px; font-size:0.58rem; font-weight:600; line-height:1.35; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.86); background:linear-gradient(to top, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0) 100%); pointer-events:none; }
+.ms-video::after { content:''; position:absolute; top:9px; right:9px; width:6px; height:6px; border-radius:50%; background:var(--red, #CF0000); box-shadow:0 0 0 3px rgba(207,0,0,0.22); }
+
+@media (max-width: 600px) {
+  .media-strip-wrap { margin-top:30px; }
+  .ms-card { width:128px; margin-right:8px; }
+  .ms-cap { font-size:0.52rem; padding:20px 8px 7px; }
+}
+/* Sans animation : on garde un bandeau qu'on fait défiler à la main */
+@media (prefers-reduced-motion: reduce) {
+  .media-strip { overflow-x:auto; scrollbar-width:none; }
+  .media-strip::-webkit-scrollbar { display:none; }
+  .ms-card img, .ms-card video { transition:none; }
+}
+.ms-cap-top { display:block; margin-bottom:3px; font-size:0.9em; font-weight:500; letter-spacing:0.14em; color:var(--beige, #FFEFE5); opacity:0.7; }

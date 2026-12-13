@@ -17,7 +17,8 @@
   <link rel="icon" type="image/png" href="../images/favicon-pnp.png" />
   <title>About Phat &amp; Phurious FM — Independent Bass Music Media</title>
 
-  <link rel="preload" as="image" href="../images/hero-about.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="../images/hero-about-family-piknik.webp" type="image/webp" media="(min-width: 961px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="../images/hero-about-family-piknik-mobile.webp" type="image/webp" media="(max-width: 960px)" fetchpriority="high" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -86,7 +87,7 @@
     @media (max-width: 960px) { .lang-switch { margin-left:12px; padding-left:14px; } }
 
     /* PAGE HERO */
-    .page-hero { min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding-top:var(--nav-h); padding-bottom:72px; position:relative; background:url('../images/hero-about.jpg') center / cover no-repeat; background-image:image-set(url('../images/hero-about.webp') type('image/webp'), url('../images/hero-about.jpg') type('image/jpeg')); background-position:center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed; }
+    .page-hero { min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding-top:var(--nav-h); padding-bottom:72px; position:relative; background:url('../images/hero-about-family-piknik.jpg') center / cover no-repeat; background-image:image-set(url('../images/hero-about-family-piknik.webp') type('image/webp'), url('../images/hero-about-family-piknik.jpg') type('image/jpeg')); background-position:center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed; }
     .page-hero::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background: linear-gradient(to bottom, rgba(0,0,0,0.88) 0%, transparent 22%), linear-gradient(to right, rgba(0,0,0,0.38) 0%, transparent 30%), linear-gradient(to left, rgba(0,0,0,0.38) 0%, transparent 30%), linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0.96) 8%, rgba(10,10,10,0.78) 20%, rgba(10,10,10,0.32) 40%, transparent 60%), linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)); }
     .page-hero .container { position:relative; z-index:1; }
     .page-hero-title { font-size:clamp(2.8rem,6vw,5.5rem); font-weight:700; letter-spacing:-0.04em; line-height:0.95; margin-bottom:24px; }
@@ -167,7 +168,7 @@
       :root { --sec-py: 64px; }
       .nav-links { display:none; }
       .burger { display:flex; }
-      .page-hero { background-attachment: scroll; background-image: image-set(url('../images/hero-about-mobile.webp') type('image/webp'), url('../images/hero-about.jpg') type('image/jpeg')); }
+      .page-hero { background-attachment: scroll; background-image: image-set(url('../images/hero-about-family-piknik-mobile.webp') type('image/webp'), url('../images/hero-about-family-piknik.jpg') type('image/jpeg')); }
       .vision-grid { grid-template-columns: 1fr; gap: 36px; }
       .vision-right { grid-template-columns: 1fr; }
       .concept-grid { grid-template-columns: 1fr; gap: 48px; }
@@ -182,6 +183,7 @@
       .cta-inner { flex-direction: column; align-items: flex-start; }
     }
   </style>
+  <link rel="stylesheet" href="../media-strip.css"/>
 </head>
 
 <body>
@@ -225,6 +227,26 @@
         <p class="page-hero-sub">
           Phat &amp; Phurious FM was born from a conviction: underground bass music deserves a serious, independent editorial space <strong>built to last</strong>. Filmed sets, web media, on the ground — we cover the scene without compromise.
         </p>
+      </div>
+      <!-- BANDEAU PHOTO + VIDEO -->
+      <div class="media-strip-wrap">
+        <div class="container"><p class="ms-label">2026 in pictures · sets, lives, festivals</p></div>
+        <div class="media-strip" role="region" aria-label="Phat and Phurious' 2026 in pictures">
+          <ul class="ms-track">
+          <li class="ms-card ms-video"><video muted loop playsinline preload="none" aria-hidden="true" poster="../images/strip/pnp005-talk.webp" data-src="../videos/strip/pnp005-talk.mp4"></video><span class="ms-cap"><span class="ms-cap-top">Phat and Phurious · episode 005</span>Phat x Nyctipolos</span></li>
+          <li class="ms-card"><img src="../images/strip/spaul-backstage.webp" alt="Phat and friends backstage at the Rockstore" width="600" height="750" loading="lazy" decoding="async"/><span class="ms-cap"><span class="ms-cap-top">Club Sandwich: Rockstore by My Life Is A Weekend</span>Swimming Paul + Majeur Mineur + Phat x Alcid</span></li>
+          <li class="ms-card ms-video"><video muted loop playsinline preload="none" aria-hidden="true" poster="../images/strip/phat-spaul-red.webp" data-src="../videos/strip/phat-spaul-red.mp4"></video><span class="ms-cap"><span class="ms-cap-top">Club Sandwich: Rockstore by My Life Is A Weekend</span>Phat warming up for Swimming Paul</span></li>
+          <li class="ms-card"><img src="../images/strip/trk-foule-1284.webp" alt="A girl with her eyes closed in the crowd, teal beams overhead" width="600" height="750" loading="lazy" decoding="async"/><span class="ms-cap"><span class="ms-cap-top">Drum Ambassade: Antirouille by Tracknard</span>The crowd</span></li>
+          <li class="ms-card"><img src="../images/strip/oxia-crowd.webp" alt="The crowd in front of the booth, red lasers and teal haze" width="600" height="750" loading="lazy" decoding="async"/><span class="ms-cap"><span class="ms-cap-top">Clubism: Tropisme</span>Oxia x Lolita x Popof</span></li>
+          <li class="ms-card ms-video"><video muted loop playsinline preload="none" aria-hidden="true" poster="../images/strip/barri-phat.webp" data-src="../videos/strip/barri-phat.mp4"></video><span class="ms-cap"><span class="ms-cap-top">PnP x Barri · Montpellier</span>Phat</span></li>
+          <li class="ms-card"><img src="../images/strip/fp-dance.webp" alt="Blond:ish on stage at Family Piknik, fist in the air" width="600" height="750" loading="lazy" decoding="async"/><span class="ms-cap"><span class="ms-cap-top">Family Piknik 2026</span>Blond:ish</span></li>
+          <li class="ms-card ms-video"><video muted loop playsinline preload="none" aria-hidden="true" poster="../images/strip/pnc-sofa.webp" data-src="../videos/strip/pnc-sofa.mp4"></video><span class="ms-cap"><span class="ms-cap-top">Phat and Curious</span>Nyctipolos</span></li>
+          <li class="ms-card"><img src="../images/strip/kendal-beams.webp" alt="Crowd silhouettes under white light beams" width="600" height="750" loading="lazy" decoding="async"/><span class="ms-cap"><span class="ms-cap-top">Festival Dernier Cri</span>Kendal x Lolita</span></li>
+          <li class="ms-card ms-video"><video muted loop playsinline preload="none" aria-hidden="true" poster="../images/strip/pnp005-set.webp" data-src="../videos/strip/pnp005-set.mp4"></video><span class="ms-cap"><span class="ms-cap-top">Phat and Phurious · episode 005</span>Nyctipolos</span></li>
+          <li class="ms-card"><img src="../images/strip/sonar-you.webp" alt="Hands up in front of nimino and the giant Sónar screen" width="600" height="750" loading="lazy" decoding="async"/><span class="ms-cap"><span class="ms-cap-top">Sónar 2026 · Barcelona</span>nimino</span></li>
+          <li class="ms-card"><img src="../images/strip/trk-foule-1179.webp" alt="The Antirouille crowd under a teal beam" width="600" height="750" loading="lazy" decoding="async"/><span class="ms-cap"><span class="ms-cap-top">Drum Ambassade: Antirouille by Tracknard</span>The crowd</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -389,6 +411,7 @@
   </footer>
 
   <script src="../main.js"></script>
+  <script src="../media-strip.js" defer></script>
 
 </body>
 </html>
