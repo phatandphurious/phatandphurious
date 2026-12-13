@@ -121,6 +121,11 @@
     .event-item { display: grid; grid-template-columns: 100px 1fr auto; align-items: center; gap: 32px; padding: 28px 32px; border-bottom: 1px solid var(--border); background: var(--card); transition: background 0.22s; }
     .event-item:last-child { border-bottom: none; }
     .event-item:hover { background: #181818; }
+    /* Nos propres soirees : mises en avant dans l'agenda */
+    .event-item.event-pnp { background: linear-gradient(90deg, rgba(207,0,0,0.16) 0%, var(--card) 60%); box-shadow: inset 3px 0 0 var(--red); }
+    .event-item.event-pnp:hover { background: linear-gradient(90deg, rgba(207,0,0,0.22) 0%, #181818 60%); }
+    .event-pnp .event-day { color: var(--red); }
+    .event-pnp-tag { display: inline-block; align-self: flex-start; width: fit-content; margin-bottom: 8px; padding: 3px 8px; background: var(--red); color: var(--white); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
     .event-date-block { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; flex-shrink: 0; }
     .event-day { font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--white); }
     .event-month { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-top: 4px; }
@@ -759,6 +764,28 @@
             </div>
             <div class="event-actions">
               <a href="https://dice.fm/event/ok2ler-halfpipe-records-12th-dec-rockstore-montpellier-tickets" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Tickets →</a>
+            </div>
+          </div>
+
+          <!-- Phat and Phurious #2 : notre soiree -->
+          <div class="event-item event-pnp" role="listitem" data-event-end="2026-12-23">
+            <div class="event-date-block">
+              <span class="event-day">23</span>
+              <span class="event-month">DEC</span>
+            </div>
+            <div class="event-info">
+              <span class="event-pnp-tag">Our night</span>
+              <h3 class="event-name">Phat and Phurious #2 <span style="font-weight:400; color:var(--muted);">· Phat, Lola Menthol, Westie Seb</span></h3>
+              <div class="event-meta">
+                <span class="event-venue">Mi Barrio</span>
+                <span class="event-sep" aria-hidden="true"></span>
+                <span class="event-city">Montpellier, France</span>
+                <span class="event-sep" aria-hidden="true"></span>
+              </div>
+              <p style="font-size:0.78rem; color:var(--muted); font-weight:300; margin-top:2px;">Wednesday December 23, 2026 · 6pm → 11pm · House, Bass Music · 14 rue du Plan d'Agde · Free entry</p>
+            </div>
+            <div class="event-actions">
+              <a href="https://www.instagram.com/phatandphurious.fm/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer" aria-label="Phat and Phurious on Instagram">Info →</a>
             </div>
           </div>
 
