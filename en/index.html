@@ -380,11 +380,11 @@
     .hero-sticky {
       position: sticky;
       top: 0;
-      height: 100svh;
+      min-height: 100svh; /* min : si le contenu est plus haut que l'ecran, le bloc grandit au lieu de couper le titre */
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding-top: var(--nav-h);
+      padding-top: calc(var(--nav-h) + 20px);
       padding-bottom: 72px;
       overflow: hidden;
     }
@@ -423,7 +423,7 @@
        La hauteur supplementaire est la piste de scroll pendant laquelle le
        hero reste epingle : 50svh de plus, soit un demi-ecran de defilement.
        C'est le reglage a bouger si l'epinglage parait trop long ou trop court. */
-    #hero.blob-on { background-image:none; background-color:var(--bg); min-height:0; height:150svh; }
+    #hero.blob-on { background-image:none; background-color:var(--bg); min-height:150svh; }
     #hero.blob-on .hero-video-wrap {
       -webkit-mask-image:var(--blob); mask-image:var(--blob);
       -webkit-mask-repeat:no-repeat;  mask-repeat:no-repeat;
@@ -1350,6 +1350,17 @@
       .contact-grid { grid-template-columns: 1fr; gap: 36px; }
 
       .footer-socials { align-items: flex-start; }
+    }
+
+    /* ── ECRANS PEU HAUTS (portables Windows 14 pouces a 125 / 150 %) ──
+       --manque = ce qu'il manque a l'ecran pour atteindre 760px de haut.
+       Au-dessus de 760px, rien ne change. En dessous, le titre et les
+       espaces se resserrent petit a petit pour que tout tienne sous le menu. */
+    @media (min-width: 601px) and (max-height: 760px) {
+      .hero-sticky { --manque: calc(760px - 100svh); padding-bottom: max(32px, 72px - 0.3 * var(--manque)); }
+      .hero-headline { font-size: max(3.6rem, min(9vw, 9rem) - 0.12 * var(--manque)); margin-bottom: max(22px, 48px - 0.12 * var(--manque)); }
+      .hero-sub { margin-bottom: max(22px, 36px - 0.07 * var(--manque)); }
+      .hero-actions { margin-bottom: max(26px, 64px - 0.3 * var(--manque)); }
     }
 
     /* ────────────────────────────────────────────
