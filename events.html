@@ -383,7 +383,7 @@
       .nav-links { display:none; }
       .burger { display:flex; }
       .event-item { grid-template-columns: 80px 1fr; }
-      .event-actions { grid-column: 2; flex-direction: row; align-items: flex-start; }
+      .event-actions { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
       .recaps-grid { grid-template-columns: 1fr 1fr; }
       .recap-card { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
       .recap-card:nth-child(2n) { border-right: none; }
@@ -397,7 +397,7 @@
       .event-item { grid-template-columns: 1fr; gap: 16px; padding: 22px 20px; }
       .event-date-block { flex-direction: row; align-items: baseline; gap: 8px; justify-content: flex-start; }
       .event-day { font-size: 1.4rem; }
-      .event-actions { flex-direction: row; align-items: flex-start; }
+      .event-actions { grid-column: 1; }
       .recaps-grid { grid-template-columns: 1fr; }
       .recap-card { border-right: none; border-bottom: 1px solid var(--border); }
       .recap-card:last-child { border-bottom: none; }
