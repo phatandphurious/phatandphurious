@@ -355,6 +355,12 @@
     @media (max-width: 960px) { .lang-switch { margin-left:12px; padding-left:14px; } }
   </style>
 <style id="pf-liens">.footer-portfolio{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);transition:color .2s}.footer-portfolio:hover{color:var(--red)}.pf-contact{margin-top:30px}</style>
+<style>/* Menu : « Portfolio » en rouge PnP ; menu à 6 liens resserré entre 961 et 1096 px de large */
+.nav-links a.nav-pf,.mobile-nav a.nav-pf{color:var(--red)}
+.nav-links a.nav-pf:hover,.mobile-nav a.nav-pf:hover{color:#fff}
+@media (min-width:961px) and (max-width:1023px){.nav-links{gap:14px}.nav-links a{letter-spacing:.04em}}
+@media (min-width:1024px) and (max-width:1096px){.nav-links{gap:20px}.nav-links a{letter-spacing:.06em}}
+</style>
 </head>
 <body>
 
@@ -369,6 +375,7 @@
           <li><a href="../news.html">News</a></li>
           <li><a href="../events.html">Events</a></li>
           <li><a href="../about.html">About</a></li>
+          <li><a href="/portfolio/" class="nav-pf">Portfolio</a></li>
           <li><a href="../contact.html">Contact &amp; Collabs</a></li>
         </ul>
         <div class="lang-switch" aria-label="Langue"><a href="#" class="active" hreflang="fr">FR</a><span class="lang-sep" aria-hidden="true">|</span><a href="/en/guest-mixes/barri-klemson.html" hreflang="en">EN</a></div>
@@ -382,6 +389,7 @@
       <a href="../news.html">News</a>
       <a href="../events.html">Events</a>
       <a href="../about.html">About</a>
+      <a href="/portfolio/" class="nav-pf">Portfolio</a>
       <a href="../contact.html">Contact &amp; Collabs</a>
       <a href="/en/guest-mixes/barri-klemson.html" hreflang="en" style="color:var(--red);">EN — English</a>
     </nav>

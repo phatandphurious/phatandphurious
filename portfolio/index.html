@@ -187,14 +187,20 @@ dialog button{position:fixed;top:14px;right:16px;min-width:46px;min-height:46px;
 .natif .bande{flex:0 0 min(74vw,340px);scroll-snap-align:center} .natif .titre-v{display:none} .natif .bande .legende{opacity:1;width:100%;padding:80px 22px 22px}
 @media(prefers-reduced-motion:reduce){.bande .media{filter:none!important} *{animation:none!important;transition:none!important} .ph,.natif .ph:not(.on){filter:none;opacity:.7;transform:none} .vue img{opacity:.45}}
 </style>
+<style>/* Menu : « Portfolio » en rouge PnP ; menu à 6 liens resserré entre 961 et 1096 px de large */
+.nav-links a.nav-pf,.mobile-nav a.nav-pf{color:var(--red)}
+.nav-links a.nav-pf:hover,.mobile-nav a.nav-pf:hover{color:#fff}
+@media (min-width:961px) and (max-width:1023px){.nav-links{gap:14px}.nav-links a{letter-spacing:.04em}}
+@media (min-width:1024px) and (max-width:1096px){.nav-links{gap:20px}.nav-links a{letter-spacing:.06em}}
+</style>
 </head>
 <body>
 <header id="navbar"><div class="container"><nav class="nav-inner" aria-label="Navigation principale">
  <a href="../index.html" class="nav-logo">PHAT <span>&amp;</span> PHURIOUS</a>
- <ul class="nav-links"><li><a href="../guest-mixes.html">Guest Mixes</a></li><li><a href="../news.html">News</a></li><li><a href="../events.html">Events</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact &amp; Collabs</a></li></ul>
+ <ul class="nav-links"><li><a href="../guest-mixes.html">Guest Mixes</a></li><li><a href="../news.html">News</a></li><li><a href="../events.html">Events</a></li><li><a href="../about.html">About</a></li><li><a href="/portfolio/" class="nav-pf active" aria-current="page">Portfolio</a></li><li><a href="../contact.html">Contact &amp; Collabs</a></li></ul>
  <div class="lang-switch" role="group" aria-label="Langue"><a href="./" class="active" aria-current="true" hreflang="fr">FR</a><span aria-hidden="true">|</span><a href="en/" hreflang="en">EN</a></div>
  <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
-</nav></div><nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile"><a href="../guest-mixes.html">Guest Mixes</a><a href="../news.html">News</a><a href="../events.html">Events</a><a href="../about.html">About</a><a href="../contact.html">Contact &amp; Collabs</a></nav></header>
+</nav></div><nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile"><a href="../guest-mixes.html">Guest Mixes</a><a href="../news.html">News</a><a href="../events.html">Events</a><a href="../about.html">About</a><a href="/portfolio/" class="nav-pf active" aria-current="page">Portfolio</a><a href="../contact.html">Contact &amp; Collabs</a></nav></header>
 
 <main>
 <section class="hero" id="hero">
