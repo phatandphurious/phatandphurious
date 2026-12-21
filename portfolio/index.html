@@ -411,7 +411,7 @@ hero.addEventListener('pointerleave',function(){souris=null});
 mur.addEventListener('click',function(e){var v=e.target.closest('.vue');if(v)ouvre(url(v._v.n),v._v.txt===v._v.ev?v._v.txt:v._v.txt+' · '+v._v.ev)});
 
 /* ---------- 2. La mise au point ---------- */
-var track=$('track'),view=$('view'),section=$('photos'),phs=[],centres=[],cur=-1,tx=0,txC=0;
+var track=$('track'),view=$('view'),section=$('photos'),phs=[],centres=[],cur=-1,ici=0,tx=0,txC=0; // ici : la photo visée sur ordi
 sel.forEach(function(p,i){
  var b=document.createElement('button');b.type='button';b.className='ph'+(p.h?' h':'');
  var im=new Image(p.w||(p.h?2099:934),p.ht||1400);im.alt=p.n+', '+p.t;im.decoding='async';if(i>2)im.loading='lazy';im.src=p.src||'sel/'+p.f+'.webp';
@@ -420,17 +420,48 @@ sel.forEach(function(p,i){
  b.addEventListener('focus',function(){if(natif)return;view.scrollLeft=0;$('pin').scrollLeft=0;if(b.matches(':focus-visible'))va(i)});
 });
 $('tot').textContent=sel.length;
-var RAP=.52; // combien on scrolle pour avancer d'un pixel
 function mesure(){
  // au doigt : la première et la dernière photo doivent pouvoir se centrer, quelle que soit la largeur de l'écran
  [['Left',0],['Right',phs.length-1]].forEach(function(c){track.style['padding'+c[0]]=natif?Math.max(0,(view.clientWidth-phs[c[1]].offsetWidth)/2)+'px':''});
  centres=phs.map(function(b){return b.offsetLeft+b.offsetWidth/2});
- if(!natif)section.style.height=(centres[centres.length-1]-centres[0])*RAP+innerHeight+'px';
 }
 function va(i){
+ i=Math.max(0,Math.min(phs.length-1,i));
  if(natif)view.scrollTo({left:centres[i]-view.clientWidth/2,behavior:reduit?'auto':'smooth'});
- else scrollTo({top:section.offsetTop+(centres[i]-centres[0])*RAP,behavior:'smooth'});
+ else ici=i; // la boucle fait glisser la bande jusqu'à elle
 }
+/* Sur ordi, la molette change de photo quand la souris est sur la bande des photos,
+   d'un bord à l'autre de l'écran. Au-dessus et en dessous (nom, compteur), la page
+   défile normalement. La bande ne capte la molette qu'une fois entière à l'écran, et
+   elle se cale alors pile sous le menu. Un geste = une photo : l'élan du pavé
+   tactile ne fait pas défiler toute la sélection, une molette qu'on tourne avance d'une
+   photo par cran (260 ms minimum entre deux). À la première et à la dernière photo, on
+   rend la main à la page pour ne jamais rester coincé. */
+var acc=0,tPas=-1e9,tEv=-1e9,tCale=-1e9,aEv=0,libre=true,elan=false;
+section.addEventListener('wheel',function(e){
+ if(natif||e.ctrlKey||boite.open||!phs[ici])return;
+ var b=view.getBoundingClientRect(),menuBas=$('navbar').getBoundingClientRect().bottom;
+ if(e.clientY<b.top||e.clientY>b.bottom)return;                  // hors de la bande : la page défile
+ if(b.top<menuBas-2||b.bottom>innerHeight+2)return;               // bande coupée : on laisse la page arriver
+ var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(e.deltaMode===1)d*=16;else if(e.deltaMode===2)d*=innerHeight;
+ var a=Math.abs(d),t=e.timeStamp,pause=t-tEv>180;
+ if(pause){elan=false;acc=0}
+ if(pause||(a>=20&&a>=aEv)||(a>8&&a>aEv*1.6))libre=true;
+ tEv=t;aEv=a;if(!a)return;
+ var sens=d>0?1:-1,suiv=ici+sens;
+ if(suiv<0||suiv>=phs.length){if(elan)e.preventDefault();return}
+ e.preventDefault();
+ var cale=section.getBoundingClientRect().top;if(Math.abs(cale)>4&&t-tCale>700){tCale=t;scrollTo({top:scrollY+cale,behavior:reduit?'auto':'smooth'})}
+ if(acc*sens<0)acc=0;acc+=d;
+ if(libre&&t-tPas>=260&&Math.abs(acc)>=30){va(suiv);tPas=t;acc=0;libre=false;elan=true}
+},{passive:false});
+/* Flèches gauche / droite du clavier, dès que la sélection est à l'écran */
+document.addEventListener('keydown',function(e){
+ if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||boite.open)return;
+ if(e.target.closest&&e.target.closest('input,textarea,select,video,[contenteditable]'))return;
+ var r=view.getBoundingClientRect(),m=(r.top+r.bottom)/2;if(m<innerHeight*.2||m>innerHeight*.8)return;
+ e.preventDefault();va((natif?cur:ici)+(e.key==='ArrowRight'?1:-1));
+});
 function net(pos){
  var m=0,d=1e9;centres.forEach(function(c,i){var e=Math.abs(c-pos);if(e<d){d=e;m=i}});
  if(m===cur)return;if(phs[cur])phs[cur].classList.remove('on');cur=m;phs[m].classList.add('on');
@@ -545,7 +576,7 @@ document.querySelectorAll('.ret a').forEach(function(a){
 var av=performance.now(),sonde=0;
 function boucle(t){
  // fenêtre agrandie, réduite, ou pas encore à sa taille à l'ouverture : on change de mode en direct (vérifié ici, l'événement « change » n'arrive pas toujours)
- if(petit.matches!==natif){choisitMode();section.style.height='';track.style.transform='';view.scrollLeft=0;construit();tout()}
+ if(petit.matches!==natif){choisitMode();if(!natif)ici=Math.max(0,cur);track.style.transform='';view.scrollLeft=0;construit();tout()}
  var dt=Math.min(.05,(t-av)/1000);av=t;
  var d=scrollY-sy;sy=scrollY;vit+=(d-vit)*.18;
  var H0=hero.offsetHeight;
@@ -558,15 +589,15 @@ function boucle(t){
   if(cible)af.style.transform='translate3d('+(cible.r.x+cible.x-6)+'px,'+(cible.r.top-6)+'px,0)';
  }
  if(!natif){
-  var q=Math.max(0,Math.min(1,(sy-section.offsetTop)/Math.max(1,section.offsetHeight-innerHeight)));
-  tx=centres[0]+(centres[centres.length-1]-centres[0])*q;
+  tx=centres[ici];
   if(Math.abs(tx-txC)>.1){txC+=(tx-txC)*(1-Math.exp(-dt*11));track.style.transform='translate3d('+(innerWidth/2-txC)+'px,0,0)';net(txC)}
-  if(corde1.avance!==q){corde1.avance=q;corde1.reveille();corde1.pince(Math.min(3,Math.abs(vit)*.05))}
+  var q=(txC-centres[0])/Math.max(1,centres[centres.length-1]-centres[0]);
+  if(Math.abs(corde1.avance-q)>1e-4){corde1.avance=q;corde1.reveille()}
  }
  corde1.dessine(t,dt);corde2.dessine(t,dt);
  requestAnimationFrame(boucle);
 }
-function tout(){mesure();corde1.taille();corde2.taille();if(!natif){txC=centres[0];track.style.transform='translate3d('+(innerWidth/2-txC)+'px,0,0)'}net(natif?view.scrollLeft+view.clientWidth/2:txC)}
+function tout(){mesure();corde1.taille();corde2.taille();if(!natif){ici=Math.max(0,Math.min(phs.length-1,ici));txC=centres[ici];track.style.transform='translate3d('+(innerWidth/2-txC)+'px,0,0)'}net(natif?view.scrollLeft+view.clientWidth/2:txC)}
 construit();tout();addEventListener('load',tout);
 var lw=innerWidth,att;addEventListener('resize',function(){clearTimeout(att);att=setTimeout(function(){if(innerWidth!==lw||!natif){lw=innerWidth;construit();tout()}},150)});
 if(reduit){rows.forEach(function(r){r.inn.style.transform='translate3d('+r.x+'px,0,0)'})}else requestAnimationFrame(boucle);
