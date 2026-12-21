@@ -71,7 +71,7 @@ a{color:inherit;text-decoration:none} img,video{display:block;max-width:100%} ul
  background-repeat:no-repeat}
 
 /* 1. LE VISEUR */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end;padding-bottom:64px}
+.hero{position:relative;min-height:max(560px,100svh);padding-top:calc(var(--nav-h) + 24px);overflow:hidden;display:flex;align-items:flex-end;padding-bottom:64px}
 .mur{position:absolute;inset:-9% -8%;display:flex;flex-direction:column;gap:10px;transform:rotate(-7deg) scale(1.12);will-change:transform}
 .rang{flex:1 1 0;min-height:0;position:relative}
 .rang-in{position:absolute;inset:0 auto 0 0;display:flex;gap:10px;width:max-content;will-change:transform}
@@ -209,7 +209,7 @@ dialog button{position:fixed;top:14px;right:16px;min-width:46px;min-height:46px;
  <div class="container" id="heroTxt">
   <div class="eyebrow">Portfolio</div>
   <h1>Ce qu’on ramène<br/><em>de vos soirées.</em></h1>
-  <p class="sub">Photo, vidéo et live report. Phat &amp; Phurious est un média bass music indépendant basé à Montpellier, <strong>accrédité au Sónar et au Family Piknik en 2026</strong>.</p>
+  <p class="sub">Photo, vidéo et live report. Phat &amp; Phurious est un média bass music indépendant basé à Montpellier, <strong>accrédité au Sónar et au Family Piknik en 2026</strong>. Derrière l’objectif, Phat, fondateur du média, tourne aussi en prestation : aftermovie, Reels et photos de votre soirée.</p>
   <div class="cta"><a class="btn btn-primary" href="#photos">Voir les photos</a><a class="btn btn-ghost" href="#contact">Nous contacter</a></div>
  </div>
 </section>
@@ -298,7 +298,7 @@ dialog button{position:fixed;top:14px;right:16px;min-width:46px;min-height:46px;
 
 <section class="fin" id="contact"><canvas class="corde" id="corde2" aria-hidden="true"></canvas><div class="container">
  <h2 class="h2">Une date <em>à couvrir ?</em></h2>
- <p>Festival, club, label ou artiste : envoyez la date et le line-up, on vous répond.</p>
+ <p>Festival, club, label ou artiste : on vient en média, ou Phat vient en prestation pour votre aftermovie, vos Reels et vos photos. Envoyez la date et le line-up, on vous répond.</p>
  <div class="cta"><a class="btn btn-primary" href="mailto:contact@phatandphurious.com">contact@phatandphurious.com</a></div>
 </div></section>
 </main>
@@ -609,5 +609,6 @@ var lw=innerWidth,att;addEventListener('resize',function(){clearTimeout(att);att
 if(reduit){rows.forEach(function(r){r.inn.style.transform='translate3d('+r.x+'px,0,0)'})}else requestAnimationFrame(boucle);
 })();
 </script>
+<script>/* Ouvert en fichier (file://) pour contrôle : les liens « /… » repartent du dossier du site, et un lien vers un dossier ouvre son index.html. En ligne, rien ne change. */if(location.protocol==='file:'){(function(){var P=1,R='../'.repeat(P)||'./';document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^(#|[a-z]+:|\/\/)/i.test(h))return;if(h.charAt(0)==='/')h=R+h.slice(1);var q=h.search(/[?#]/),c=q<0?h:h.slice(0,q),s=q<0?'':h.slice(q);if(c===''||c==='.'||c==='..'||c.slice(-1)==='/')c+=(c===''||c.slice(-1)==='/'?'':'/')+'index.html';a.setAttribute('href',c+s)})})()}</script>
 </body>
 </html>

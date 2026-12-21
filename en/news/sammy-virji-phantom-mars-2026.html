@@ -463,5 +463,6 @@
     });
   </script>
 
+<script>/* Ouvert en fichier (file://) pour contrôle : les liens « /… » repartent du dossier du site, et un lien vers un dossier ouvre son index.html. En ligne, rien ne change. */if(location.protocol==='file:'){(function(){var P=2,R='../'.repeat(P)||'./';document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^(#|[a-z]+:|\/\/)/i.test(h))return;if(h.charAt(0)==='/')h=R+h.slice(1);var q=h.search(/[?#]/),c=q<0?h:h.slice(0,q),s=q<0?'':h.slice(q);if(c===''||c==='.'||c==='..'||c.slice(-1)==='/')c+=(c===''||c.slice(-1)==='/'?'':'/')+'index.html';a.setAttribute('href',c+s)})})()}</script>
 </body>
 </html>
