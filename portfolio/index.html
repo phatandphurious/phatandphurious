@@ -165,13 +165,43 @@ a{color:inherit;text-decoration:none} img,video{display:block;max-width:100%} ul
 
 /* 5. CONTACT */
 .fin{padding:40px 0 110px} .fin .corde{height:120px;margin-bottom:26px}
-.fin p{max-width:480px;margin:18px 0 28px;font-weight:300;color:var(--muted)}
+.fin-t p{max-width:480px;margin:18px 0 0;font-weight:300;color:var(--muted)} .fin-m a{color:#fff;font-weight:500;border-bottom:2px solid var(--red);padding-bottom:2px;overflow-wrap:anywhere}
+/* Le pass : accroché à la corde de basse, il se retourne sur un formulaire qui écrit le mail */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fin-g{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:center}
+.pass{position:relative;width:100%;max-width:380px;margin-top:36px;perspective:1500px;transform-origin:50% -122px}
+.pass.balance{animation:balance 2s ease-out} @keyframes balance{0%{transform:rotate(0)}18%{transform:rotate(2.4deg)}42%{transform:rotate(-1.5deg)}64%{transform:rotate(.8deg)}84%{transform:rotate(-.3deg)}100%{transform:rotate(0)}}
+.sangle{position:absolute;z-index:2;pointer-events:none;left:50%;bottom:calc(100% - 22px);margin-left:-60px;transform-origin:50% 100%;overflow:visible}
+.pass-in{position:relative;display:grid;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.3,.85,.25,1)} .dos .pass-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;min-width:0;width:100%;overflow:hidden;border-radius:3px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face::before{content:'';position:absolute;z-index:3;top:14px;left:50%;width:56px;height:10px;margin-left:-28px;border-radius:5px;background:var(--bg)}
+.recto{display:flex;flex-direction:column;justify-content:space-between;min-height:500px;text-align:left;background:#0f0f0f;box-shadow:inset 0 0 0 1px rgba(255,239,229,.16);cursor:pointer}
+.recto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 0;transition:transform .9s cubic-bezier(.2,.75,.2,1)} .recto .af{--c:#FFEFE5;--l:16px;z-index:2;left:46.5%;top:12.5%;width:24%;height:16.5%}
+.recto::after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent 45%,rgba(10,10,10,.9) 92%),linear-gradient(100deg,rgba(10,10,10,.88) 22%,transparent 52%);-webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+.recto.ecrit::after{background:linear-gradient(transparent 30%,rgba(10,10,10,.94) 78%),linear-gradient(100deg,rgba(10,10,10,.92) 40%,transparent 78%)}
+.recto>span{position:relative;z-index:2}
+.r-haut{display:flex;justify-content:space-between;padding:36px 22px 0;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.r-bas{display:block;margin-top:auto;padding:0 22px 18px;text-shadow:0 1px 10px rgba(10,10,10,.9)} .r-quoi{display:block;margin-bottom:8px;font-size:.85rem;font-weight:500;color:var(--beige)}
+.r-bas b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1.55rem;font-weight:700;letter-spacing:-.03em;line-height:1.16;overflow-wrap:anywhere} .r-bas b+b{color:var(--beige);font-style:italic;font-weight:300}
+.r-go{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 22px;background:var(--red);font-size:.9rem;font-weight:600;transition:background .2s} .r-go span{transition:transform .25s}
+@media(hover:hover){.recto:hover img{transform:scale(1.04)} .recto:hover .r-go{background:#e00000} .recto:hover .r-go span{transform:translateX(5px)}}
+.verso{transform:rotateY(180deg);display:flex;flex-direction:column;gap:10px;padding:40px 20px 14px;background:var(--beige);color:#0A0A0A;color-scheme:light} .verso :focus-visible,.verso input:focus-visible+span{outline:2px solid #0A0A0A;outline-offset:2px}
+.verso fieldset{border:0;min-width:0} .verso [hidden]{display:none!important} .duo,.puces{display:flex;min-height:44px} .duo label,.puces label{position:relative;flex:1 1 auto;cursor:pointer} .duo input,.puces input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.duo span,.puces span{display:flex;align-items:center;justify-content:center;height:44px;padding:0 8px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.duo{box-shadow:inset 0 0 0 1.5px #0A0A0A} .duo input:checked+span{background:#0A0A0A;color:var(--beige)}
+.puces{gap:8px} .puces span{box-shadow:inset 0 0 0 1px rgba(10,10,10,.35);font-weight:500} .puces input:checked+span{background:var(--red);color:#fff;box-shadow:none} p.puces{align-items:center;font-size:.85rem;line-height:1.45}
+.deux{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1fr);gap:16px}
+.ch{display:block;font-size:.75rem;font-weight:500;color:rgba(10,10,10,.72)} .ch input{display:block;width:100%;min-width:0;height:36px;padding:0;border:0;border-bottom:1.5px solid #0A0A0A;border-radius:0;background:none;color:#0A0A0A;font:500 1rem/1.2 'Poppins',sans-serif;-webkit-appearance:none;appearance:none} .ch input:focus{outline:0;border-bottom-color:var(--red);box-shadow:0 1.5px 0 var(--red)}
+.verso .btn{justify-content:center;margin-top:6px;color:#fff;font-size:.9rem;letter-spacing:0;text-transform:none}
+.v-bas{display:flex;justify-content:space-between;gap:12px;margin-top:-6px} .v-bas button{min-height:44px;font-size:.82rem;font-weight:500;color:#0A0A0A;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.etat{min-height:2.9em;margin-top:-8px;font-size:.75rem;line-height:1.45;color:rgba(10,10,10,.75)}
 
 dialog{margin:auto;border:0;background:none;color:#fff;max-width:94vw;max-height:94svh} dialog::backdrop{background:rgba(5,5,5,.94)}
 dialog img,dialog video{max-width:94vw;max-height:84svh;width:auto;height:auto} dialog [hidden]{display:none} dialog p{padding-top:12px;font-size:.85rem;color:var(--beige)}
 dialog button{position:fixed;top:14px;right:16px;min-width:46px;min-height:46px;font-size:.8rem;font-weight:600}
 
 @media(max-width:820px){
+ .fin{display:flex;flex-direction:column;scroll-margin-top:calc(var(--nav-h) - 8px)} .fin-g{display:contents} .fin-t{padding:0 var(--pad-x)} .fin .corde{order:1;margin:10px 0 0} .pass{order:2;width:calc(100% - 2*var(--pad-x));margin:62px auto 0}
  :root{--pad-x:20px;--sec-py:68px}
  .hero{padding-bottom:40px} .af-nom{display:none}
  .sel-pin{position:relative;height:auto;min-height:0;padding:56px 0 24px}
@@ -185,6 +215,8 @@ dialog button{position:fixed;top:14px;right:16px;min-width:46px;min-height:46px;
 .natif .sel-track{padding:0 14vw} .natif .ph{scroll-snap-align:center} .natif .ph:not(.on){filter:blur(4px)}
 .natif .bandes{--bh:calc(min(74vw,340px)/.5625);width:auto;max-width:none;padding:0 calc(50vw - min(37vw,170px));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px} .natif .bandes::-webkit-scrollbar{display:none}
 .natif .bande{flex:0 0 min(74vw,340px);scroll-snap-align:center} .natif .titre-v{display:none} .natif .bande .legende{opacity:1;width:100%;padding:80px 22px 22px}
+@media(max-width:400px){.r-bas b{font-size:1.42rem} .deux{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:12px}}
+@media(max-width:350px){.recto img{object-position:50% 0} .recto .af{left:45%;width:37%} .deux{grid-template-columns:minmax(0,1fr);gap:10px} .duo span,.puces span{font-size:.78rem;padding:0 4px}}
 @media(prefers-reduced-motion:reduce){.bande .media{filter:none!important} *{animation:none!important;transition:none!important} .ph,.natif .ph:not(.on){filter:none;opacity:.7;transform:none} .vue img{opacity:.45}}
 </style>
 <style>/* Menu : « Portfolio » en rouge PnP ; menu à 6 liens resserré entre 961 et 1096 px de large */
@@ -296,10 +328,38 @@ dialog button{position:fixed;top:14px;right:16px;min-width:46px;min-height:46px;
  </ul>
 </div></section>
 
-<section class="fin" id="contact"><canvas class="corde" id="corde2" aria-hidden="true"></canvas><div class="container">
- <h2 class="h2">Une date <em>à couvrir ?</em></h2>
- <p>Festival, club, label ou artiste : on vient en média, ou Phat vient en prestation pour votre aftermovie, vos Reels et vos photos. Envoyez la date et le line-up, on vous répond.</p>
- <div class="cta"><a class="btn btn-primary" href="mailto:contact@phatandphurious.com">contact@phatandphurious.com</a></div>
+<section class="fin" id="contact"><canvas class="corde" id="corde2" aria-hidden="true"></canvas><div class="container fin-g">
+ <div class="fin-t">
+  <h2 class="h2">Une date <em>à couvrir ?</em></h2>
+  <p>Festival, club, label ou artiste : on vient en média, ou Phat vient en prestation pour votre aftermovie, vos Reels et vos photos. Envoyez la date et le line-up, on vous répond.</p>
+  <p class="fin-m">Remplissez le pass, ou écrivez directement à <a href="mailto:contact@phatandphurious.com">contact@phatandphurious.com</a></p>
+ </div>
+ <div class="pass" id="pass">
+  <svg class="sangle" id="sangle" viewBox="0 0 120 144" width="120" height="144" aria-hidden="true"><path d="M104 0h14L67 108H55z" fill="#8f0000"/><path d="M2 0h14l49 108H53z" fill="#CF0000"/><path d="M51 104h18v14H51z" fill="#a39a94"/><path d="M56 118h8v26h-8z" fill="#7d7570"/></svg>
+  <div class="pass-in">
+   <button type="button" class="face recto" id="recto" aria-expanded="false" aria-controls="verso">
+    <img src="sel/pass-phat.webp" width="800" height="1080" alt="" fetchpriority="low" decoding="async"/><i class="af" aria-hidden="true"></i>
+    <span class="r-haut"><span>Phat &amp; Phurious</span><span>Pass</span></span>
+    <span class="r-bas"><span class="r-quoi" id="pQuoi">Photo et vidéo</span><b id="pDate">Votre date,</b><b id="pLieu">votre scène.</b></span>
+    <span class="r-go">Remplir le pass<span aria-hidden="true">→</span></span>
+   </button>
+   <form class="face verso" id="verso" novalidate inert>
+    <fieldset class="duo"><legend class="sr">Type de demande</legend>
+     <label><input type="radio" name="type" value="presta" checked/><span>Prestation</span></label><label><input type="radio" name="type" value="media"/><span>Couverture média</span></label>
+    </fieldset>
+    <fieldset class="puces" id="pBesoins"><legend class="sr">Ce qu’il vous faut</legend>
+     <label><input type="checkbox" name="besoin" value="Aftermovie"/><span>Aftermovie</span></label><label><input type="checkbox" name="besoin" value="Reels"/><span>Reels</span></label><label><input type="checkbox" name="besoin" value="Photos"/><span>Photos</span></label>
+    </fieldset>
+    <p class="puces" id="pMedia" hidden>Photo, vidéo et live report, signés Phat &amp; Phurious.</p>
+    <div class="deux"><label class="ch">Date<input type="date" name="date"/></label><label class="ch">Lieu et ville<input type="text" name="lieu" maxlength="80" autocomplete="off"/></label></div>
+    <label class="ch">Line-up<input type="text" name="lineup" maxlength="300" autocomplete="off"/></label>
+    <label class="ch">Votre nom, votre structure<input type="text" name="nom" maxlength="120" autocomplete="organization"/></label>
+    <button type="submit" class="btn btn-primary">Préparer le mail</button>
+    <div class="v-bas"><button type="button" id="pCopie">Copier le message</button><button type="button" id="pRetour">Retourner le pass</button></div>
+    <p class="etat" id="pEtat" role="status">Votre messagerie s’ouvre avec le message déjà écrit. Rien ne part sans vous.</p>
+   </form>
+  </div>
+ </div>
 </div></section>
 </main>
 
@@ -482,7 +542,7 @@ function Corde(c,plein){
  o.dessine=function(t,dt){
   if(A<.15){A=0;if(!sale)return}sale=A>0;
   A*=Math.exp(-dt*2.6);g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-  var y=function(x){var p=x/w*Math.PI;return h/2+A*(Math.sin(p)*Math.cos(t*.034)+.45*Math.sin(2*p)*Math.cos(t*.061)+.25*Math.sin(3*p)*Math.cos(t*.09))};
+  var y=o.y=function(x){var p=x/w*Math.PI;return h/2+A*(Math.sin(p)*Math.cos(t*.034)+.45*Math.sin(2*p)*Math.cos(t*.061)+.25*Math.sin(3*p)*Math.cos(t*.09))};
   var trace=function(a,b,s,l){g.beginPath();for(var x=a;x<=b;x+=6)x===a?g.moveTo(x,y(x)):g.lineTo(x,y(x));g.lineTo(b,y(b));g.strokeStyle=s;g.lineWidth=l;g.stroke()};
   trace(0,w,'rgba(255,255,255,.2)',1);if(o.avance>0)trace(0,w*o.avance,'#CF0000',2.5);
  };
@@ -570,6 +630,60 @@ var eco=reduit||!!(navigator.connection||{}).saveData;
 })();
 new IntersectionObserver(function(e){if(e[0].isIntersecting)corde2.pince(46)},{threshold:.6}).observe($('corde2'));
 
+/* ---------- Le pass ---------- */
+var sangle=$('sangle'),passX=0,tire=1;
+(function(){
+ var pass=$('pass'),recto=$('recto'),f=$('verso'),etat=$('pEtat'),aide=etat.textContent,ADR='contact@phatandphurious.com',LANGUE='fr-FR';
+ var M={
+  date:'Votre date,',lieu:'votre scène.',quoi:'Photo et vidéo',media:'Couverture média',presta:'Prestation',flou:'à préciser',
+  intro:{presta:'Bonjour Phat,\n\nJe vous contacte pour une prestation photo et vidéo.',media:'Bonjour,\n\nJe vous contacte pour une couverture média par Phat & Phurious.'},
+  l:{besoin:'Besoin : ',date:'Date : ',lieu:'Lieu : ',lineup:'Line-up : ',nom:'Contact : '},fin:'À bientôt',sep:' : ',
+  vide:'Mettez au moins une date ou un lieu, et le mail s’écrit tout seul.',
+  ouvert:'Rien ne s’est ouvert ? Copiez le message et envoyez-le à '+ADR,copie:'Message copié. Collez-le dans un mail à '+ADR,rate:'La copie a été bloquée. Écrivez-nous à '+ADR
+ };
+ function v(n){return (f.elements[n].value||'').trim()}
+ function type(){return f.elements.type.value}
+ function besoins(){return [].filter.call(f.elements.besoin,function(c){return c.checked}).map(function(c){return c.value})}
+ function jour(){var d=v('date').split('-');return d.length===3?new Date(Date.UTC(+d[0],d[1]-1,+d[2])).toLocaleDateString(LANGUE,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):''}
+ function liste(a){return a.map(function(x,i){return i&&x!=='Reels'?x.toLowerCase():x}).join(', ')}
+ // le recto s'imprime avec ce que l'orga écrit
+ function imprime(){
+  var m=type()==='media',j=jour(),l=v('lieu');
+  $('pBesoins').hidden=m;$('pMedia').hidden=!m;
+  $('pQuoi').textContent=m?M.media:(liste(besoins())||M.quoi);
+  recto.classList.toggle('ecrit',!!(j||l||m||besoins().length));$('pDate').textContent=j||M.date;$('pLieu').textContent=l||(j?'':M.lieu);
+ }
+ function message(){
+  var t=type(),q=[v('lieu'),jour()].filter(Boolean).join(', '),L=[M.intro[t],''];
+  if(t==='presta')L.push(M.l.besoin+(liste(besoins())||M.flou));
+  L.push(M.l.date+(jour()||M.flou),M.l.lieu+(v('lieu')||M.flou),M.l.lineup+(v('lineup')||M.flou));
+  if(v('nom'))L.push(M.l.nom+v('nom'));
+  L.push('',M.fin);
+  return {sujet:M[t]+M.sep+q,corps:L.join('\n')};
+ }
+ function pret(){if(v('date')||v('lieu'))return true;etat.textContent=M.vide;f.elements.date.focus();return false}
+ function bouge(){pass.classList.remove('balance');void pass.offsetWidth;pass.classList.add('balance')}
+ function retourne(dos){
+  pass.classList.toggle('dos',dos);recto.inert=dos;f.inert=!dos;recto.setAttribute('aria-expanded',dos);
+  corde2.pince(30);bouge();(dos?f.elements.type[type()==='media'?1:0]:recto).focus({preventScroll:true});
+ }
+ recto.addEventListener('click',function(){retourne(true)});
+ $('pRetour').addEventListener('click',function(){retourne(false)});
+ f.addEventListener('keydown',function(e){if(e.key==='Escape')retourne(false)});
+ f.addEventListener('input',function(){imprime();if(etat.textContent!==aide)etat.textContent=aide});
+ f.addEventListener('submit',function(e){
+  e.preventDefault();if(!pret())return;
+  var m=message(),a=document.createElement('a');a.href='mailto:'+ADR+'?subject='+encodeURIComponent(m.sujet)+'&body='+encodeURIComponent(m.corps.replace(/\n/g,'\r\n'));
+  document.body.appendChild(a);a.click();a.remove();etat.textContent=M.ouvert;corde2.pince(46);
+ });
+ $('pCopie').addEventListener('click',function(){
+  if(!pret())return;var m=message(),txt=m.sujet+'\n\n'+m.corps,ok=function(){etat.textContent=M.copie},non=function(){etat.textContent=M.rate};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,non);else non();
+ });
+ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();bouge()}},{threshold:.35}).observe(pass);
+ imprime(); // le navigateur peut avoir gardé les champs remplis
+})();
+
 /* ---------- Aperçu photo au survol des live reports ---------- */
 var ap=$('apercu');
 document.querySelectorAll('.ret a').forEach(function(a){
@@ -601,9 +715,11 @@ function boucle(t){
   if(Math.abs(corde1.avance-q)>1e-4){corde1.avance=q;corde1.reveille()}
  }
  corde1.dessine(t,dt);corde2.dessine(t,dt);
+ // la sangle du pass suit la corde qui vibre
+ var e2=corde2.y?1+(60-corde2.y(passX))/144:1;if(Math.abs(e2-tire)>.001){tire=e2;sangle.style.transform='scaleY('+e2+')'}
  requestAnimationFrame(boucle);
 }
-function tout(){mesure();corde1.taille();corde2.taille();if(!natif){ici=Math.max(0,Math.min(phs.length-1,ici));txC=centres[ici];track.style.transform='translate3d('+(innerWidth/2-txC)+'px,0,0)'}net(natif?view.scrollLeft+view.clientWidth/2:txC)}
+function tout(){mesure();corde1.taille();corde2.taille();if(reduit){corde1.dessine(0,0);corde2.dessine(0,0)}var pr=$('pass').getBoundingClientRect();passX=pr.left+pr.width/2;if(!natif){ici=Math.max(0,Math.min(phs.length-1,ici));txC=centres[ici];track.style.transform='translate3d('+(innerWidth/2-txC)+'px,0,0)'}net(natif?view.scrollLeft+view.clientWidth/2:txC)}
 construit();tout();addEventListener('load',tout);
 var lw=innerWidth,att;addEventListener('resize',function(){clearTimeout(att);att=setTimeout(function(){if(innerWidth!==lw||!natif){lw=innerWidth;construit();tout()}},150)});
 if(reduit){rows.forEach(function(r){r.inn.style.transform='translate3d('+r.x+'px,0,0)'})}else requestAnimationFrame(boucle);
