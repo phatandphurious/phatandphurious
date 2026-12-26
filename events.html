@@ -17,7 +17,8 @@
   <link rel="icon" type="image/png" href="images/favicon-pnp.png" />
   <title>Events &amp; Live Reports — Phat &amp; Phurious FM</title>
 
-  <link rel="preload" as="image" href="images/hero-events.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/hero-events-nuit.webp" type="image/webp" media="(min-width: 961px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/hero-events-nuit-vertical.webp" type="image/webp" media="(max-width: 960px)" fetchpriority="high" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -80,18 +81,39 @@
     .mobile-nav a:hover { color:var(--white); }
 
     /* PAGE HERO */
-    .page-hero { min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding-top:var(--nav-h); padding-bottom:72px; position:relative; overflow:hidden; background:url('images/hero-events.jpg') center / cover no-repeat; background-image:image-set(url('images/hero-events.webp') type('image/webp'), url('images/hero-events.jpg') type('image/jpeg')); background-position:center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed; }
+    .page-hero { min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding-top:var(--nav-h); padding-bottom:72px; position:relative; overflow:hidden; background:url('images/hero-events-nuit.webp') center / cover no-repeat; background-position:center; background-size:cover; background-repeat:no-repeat; background-attachment:fixed; }
     .hero-video-wrap { position:absolute; inset:0; overflow:hidden; z-index:0; background:var(--bg); }
-    .hero-video { position:absolute; top:-15%; left:0; width:100%; height:130%; object-fit:cover; will-change:transform; }
-    /* Sous 961px on sert la boucle verticale : on annule le cadrage du parallaxe desktop */
-    @media (max-width:960px) { .hero-video { top:0; height:100%; } }
-    @media (prefers-reduced-motion: reduce) { .hero-video-wrap { display:none; } }
-    .page-hero::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background: linear-gradient(to bottom, rgba(0,0,0,0.88) 0%, transparent 22%), linear-gradient(to right, rgba(0,0,0,0.38) 0%, transparent 30%), linear-gradient(to left, rgba(0,0,0,0.38) 0%, transparent 30%), linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0.96) 8%, rgba(10,10,10,0.62) 20%, rgba(10,10,10,0.22) 40%, transparent 60%), linear-gradient(rgba(0,0,0,0.26), rgba(0,0,0,0.26)); }
+    /* Trois images verticales côte à côte : pas de débord, sinon les images des bords sont rognées.
+       main.js fait glisser .hero-video au défilement (parallaxe). */
+    .hero-video { position:absolute; inset:0; will-change:transform; }
+    .hero-video video { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; }
+    /* Les cordes de basse, au-dessus du voile sombre ; elles s'éteignent vers le bas, sous le texte */
+    .hero-cordes { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; -webkit-mask-image:linear-gradient(#000 40%, transparent 86%); mask-image:linear-gradient(#000 40%, transparent 86%); }
+    /* Le nom de la soirée à l'écran */
+    .hero-soiree { position:absolute; right:var(--pad-x); bottom:4px; max-width:min(38vw,440px); text-align:right; text-shadow:0 0 14px rgba(10,10,10,0.9); pointer-events:none; }
+    .hs-haut { display:block; margin-bottom:6px; font-size:0.72rem; font-weight:500; letter-spacing:0.12em; color:var(--beige); opacity:0.8; }
+    .hs-bas { display:block; font-size:1.15rem; font-weight:600; line-height:1.3; letter-spacing:-0.01em; color:var(--white); }
+    .hero-soiree.entre { animation:soiree 0.35s cubic-bezier(.2,.8,.2,1); }
+    @keyframes soiree { from { opacity:0; transform:translateY(8px); } }
+    @media (max-width:960px) {
+      .hero-cordes { display:none; }
+      /* Téléphone : le nom de la soirée passe sous le texte, dans le noir, comme un générique */
+      .page-hero { padding-bottom:30px; }
+      .page-hero .container { display:flex; flex-direction:column; }
+      .hero-soiree { order:9; position:static; max-width:none; min-height:3.4rem; margin-top:22px; text-align:left; }
+      .hs-haut { margin-bottom:4px; }
+      .hs-bas { font-size:0.95rem; }
+      .hero-video-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,10,0.55) 46%, transparent 76%); }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-video-wrap, .hero-cordes, .hero-soiree { display:none; } }
+    .page-hero::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background: radial-gradient(ellipse 58% 62% at 14% 84%, rgba(10,10,10,0.74) 0%, rgba(10,10,10,0.5) 48%, transparent 100%), radial-gradient(ellipse 40% 34% at 92% 92%, rgba(10,10,10,0.6) 0%, transparent 100%), linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 18%), linear-gradient(to right, rgba(0,0,0,0.2) 0%, transparent 30%), linear-gradient(to left, rgba(0,0,0,0.2) 0%, transparent 30%), linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0.96) 8%, rgba(10,10,10,0.62) 20%, rgba(10,10,10,0.22) 40%, transparent 60%), linear-gradient(rgba(0,0,0,0.08), rgba(0,0,0,0.08)); }
     .page-hero .container { position:relative; z-index:2; }
     .page-hero-title { font-size:clamp(2.8rem,6vw,5.5rem); font-weight:700; letter-spacing:-0.04em; line-height:0.95; margin-bottom:24px; }
     .page-hero-title em { color:var(--beige); font-style:italic; font-weight:300; }
     .page-hero-sub { font-size:0.9rem; font-weight:300; line-height:1.78; color:var(--muted); max-width:520px; }
     .page-hero-sub strong { color:var(--white); font-weight:400; }
+    .page-hero .eyebrow span, .page-hero-sub { text-shadow:0 0 12px rgba(10,10,10,0.85); }
+    .page-hero .eyebrow span { color:var(--beige); }   /* le rouge se perdait sur les images colorées ; le trait reste rouge */
 
     /* FESTIVAL TICKER */
     .festival-ticker {
@@ -379,7 +401,7 @@
     @media (max-width: 960px) {
       :root { --sec-py: 64px; }
       .hero-video { will-change:auto; }
-      .page-hero { background-attachment: scroll; background-image: image-set(url('images/hero-events-mobile.webp') type('image/webp'), url('images/hero-events.jpg') type('image/jpeg')); }
+      .page-hero { background-attachment: scroll; background-image: url('images/hero-events-nuit-vertical.webp'); }
       .nav-links { display:none; }
       .burger { display:flex; }
       .event-item { grid-template-columns: 80px 1fr; }
@@ -463,9 +485,13 @@
     <!-- HERO -->
     <section class="page-hero" aria-labelledby="events-title">
       <div class="hero-video-wrap" aria-hidden="true">
-        <video class="hero-video" muted loop playsinline preload="none" poster="images/hero-events.webp" data-src="videos/hero-events.mp4" data-src-mobile="videos/hero-events-vertical.mp4" data-poster-mobile="images/hero-events-vertical.webp"></video>
+        <div class="hero-video hero-nuit">
+          <video muted loop playsinline preload="none" poster="images/hero-events-nuit.webp" data-src="videos/hero-events-nuit.mp4" data-src-mobile="videos/hero-events-nuit-vertical.mp4" data-poster-mobile="images/hero-events-nuit-vertical.webp"></video>
+        </div>
       </div>
+      <canvas class="hero-cordes" aria-hidden="true"></canvas>
       <div class="container">
+        <p class="hero-soiree" aria-hidden="true" data-noms='[["Family Piknik 2026 · Montpellier", "Le public"], ["Clubism : Tropisme", "Oxia x Lolita x Popof"], ["Festival Dernier Cri", "Kendal x Lolita"], ["Drum Ambassade : Antirouille by Tracknard", "Rigze x Mozaik"], ["Sónar 2026 · Barcelone", "The Prodigy"], ["BASH x Tropisme #8 · Montpellier", "Hydro + Dj Charly Cut + Alcid x Mid-LC"], ["Phat &amp; Phurious", "On y était."]]'><span class="hs-haut">Family Piknik 2026 · Montpellier</span><span class="hs-bas">Le public</span></p>
         <div class="eyebrow"><span>Events &amp; Live Reports</span></div>
         <h1 class="page-hero-title" id="events-title">Events<br/><em>&amp; Live Reports</em></h1>
         <p class="page-hero-sub">
@@ -1394,21 +1420,7 @@
   </footer>
 
   <script src="main.js"></script>
-  <script>
-    // Hero video: source verticale 9:16 sous 961px, horizontale au-dessus.
-    // Si ce script ne tourne pas, l'image de fond du hero reste affichee.
-    (function () {
-      var v = document.querySelector('.hero-video');
-      if (!v) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var mobile = window.innerWidth < 961;
-      var src = mobile ? v.dataset.srcMobile : v.dataset.src;
-      if (!src) return;
-      if (mobile && v.dataset.posterMobile) v.poster = v.dataset.posterMobile;
-      v.src = src;
-      v.play().catch(function () {});
-    })();
-  </script>
+  <script src="hero-nuit.js?v=1"></script>
 
 <script>/* Ouvert en fichier (file://) pour contrôle : les liens « /… » repartent du dossier du site, et un lien vers un dossier ouvre son index.html. En ligne, rien ne change. */if(location.protocol==='file:'){(function(){var P=0,R='../'.repeat(P)||'./';document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^(#|[a-z]+:|\/\/)/i.test(h))return;if(h.charAt(0)==='/')h=R+h.slice(1);var q=h.search(/[?#]/),c=q<0?h:h.slice(0,q),s=q<0?'':h.slice(q);if(c===''||c==='.'||c==='..'||c.slice(-1)==='/')c+=(c===''||c.slice(-1)==='/'?'':'/')+'index.html';a.setAttribute('href',c+s)})})()}</script>
 </body>
