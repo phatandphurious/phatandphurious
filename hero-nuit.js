@@ -1,4 +1,4 @@
-/* Héros de la page Events : « une nuit en six soirées ».
+/* Héros de la page Events : « une nuit, une couleur par soirée ».
    La vidéo montre trois images verticales côte à côte (une seule sur téléphone).
    Ce script : 1. charge la bonne vidéo, 2. écrit le nom de la soirée à l'écran,
    3. dessine deux cordes de basse rouges entre les images, pincées à chaque coupe
@@ -20,7 +20,7 @@
 
   /* 2. Le nom de la soirée */
   var noms = JSON.parse(legende.dataset.noms);
-  var debuts = tel ? [0, 2.72, 5.44, 8.2, 10.92, 13.64, 16.36] : [0, 2.48, 5.24, 7.96, 10.68, 13.4, 16.36, 19.76];
+  var debuts = tel ? [0.0, 2.72, 5.44, 8.2, 10.92, 13.64, 16.36, 19.08, 21.8] : [0.0, 2.48, 5.24, 7.96, 10.68, 13.4, 16.12, 18.88, 21.8, 25.24];
   var haut = legende.querySelector('.hs-haut'), bas = legende.querySelector('.hs-bas'), ici = 0;
   function nomme(i) {
     if (i === ici) return;
@@ -32,9 +32,10 @@
     legende.classList.add('entre');
   }
 
-  /* 3. Les cordes (ordi seulement). Corde 0 : entre gauche et centre. Corde 1 : entre centre et droite. */
-  var coupes = [[2.28, 0], [2.72, 1], [5, 0], [5.44, 1], [7.72, 0], [8.2, 1], [10.44, 0], [10.92, 1], [13.2, 0], [13.64, 1], [16.36, 0], [16.36, 1], [19.56, 0], [19.76, 1]];
-  var LARGE = 16.36, RETOUR = [19.56, 19.76];   // une seule image : les cordes s'effacent, puis reviennent
+  /* 3. Les cordes (ordi seulement). Corde 0 : entre gauche et centre. Corde 1 : entre centre et droite.
+     coupes = [seconde, corde, force] ; la force n'est écrite que pour les petites coupes, pincées plus doucement. */
+  var coupes = [[2.28, 0], [2.72, 1], [5.0, 0], [5.44, 1], [7.72, 0], [8.2, 1], [10.44, 0], [10.92, 1], [13.2, 0], [13.64, 1], [14.12, 0, 6], [14.32, 1, 6], [14.76, 1, 6], [15.24, 0, 6], [15.44, 1, 6], [15.92, 0], [15.92, 1, 6], [16.36, 1], [16.84, 0, 6], [17.04, 1, 6], [17.48, 1, 6], [17.52, 0, 6], [17.96, 0, 6], [17.96, 1, 6], [18.4, 1, 6], [18.64, 0], [19.08, 1], [21.8, 0], [21.8, 1], [25.0, 0], [25.24, 1]];
+  var LARGE = 21.8, RETOUR = [25.0, 25.24];   // une seule image : les cordes s'effacent, puis reviennent
   var g = toile.getContext('2d'), L = 0, H = 0, dpr = 1, sale = true;
   var cordes = [{ x: 0, a: 0, t: 0, vue: 1, but: 1 }, { x: 0, a: 0, t: 0, vue: 1, but: 1 }];
   function pince(c, force) { c.a = Math.min(26, c.a * .4 + force); c.t = 0; }
@@ -81,7 +82,7 @@
     while (i + 1 < debuts.length && v >= debuts[i + 1] - .02) i++;
     nomme(i % noms.length);
     if (!tel) {
-      coupes.forEach(function (c) { if (v >= c[0] && avant < c[0] && v - avant < 1.5) pince(cordes[c[1]], c[0] === LARGE ? 26 : 13); });
+      coupes.forEach(function (c) { if (v >= c[0] && avant < c[0] && v - avant < 1.5) pince(cordes[c[1]], c[0] === LARGE ? 26 : c[2] || 13); });
       cordes.forEach(function (c, n) { c.but = v >= LARGE + .25 && v < RETOUR[n] ? 0 : 1; });
       dessine(dt);
     }
